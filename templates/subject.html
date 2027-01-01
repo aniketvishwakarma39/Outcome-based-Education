@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h2>Upload marksheet</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="file" name="file" accept=".xlsx" required><button>Preview</button></form>
+{% if preview %}<form method="post">{% csrf_token %}<p class="msg">Preview of {{rows|length}} students. Confirming replaces any earlier import.</p><button name="confirm">Confirm import</button></form>{% endif %}
+<p>{{rows|length}} students</p><div class="box"><table><tr><th>Roll<th>Name{% for h in heads %}<th>{{h}}{% endfor %}</tr>{% for r in rows %}<tr>{% for v in r %}<td>{{v}}{% endfor %}</tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h2>CO to PO strength (1 to 3, blank for none)</h2><form method="post">{% csrf_token %}<div class="box"><table><tr><th>CO{% for p in pos %}<th>PO{{p}}{% endfor %}</tr>
+{% for c,cells in grid %}<tr><th>CO{{c}}{% for n,v in cells %}<td><select name="{{n}}" aria-label="{{n}}"><option value=""></option>{% for o in "123" %}<option {% if o == v|stringformat:"s" %}selected{% endif %}>{{o}}</option>{% endfor %}</select>{% endfor %}</tr>{% endfor %}</table></div><button>Save matrix</button></form>{% endblock %}

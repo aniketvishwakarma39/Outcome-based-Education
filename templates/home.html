@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Subjects</h1><p>{{subjects|length}} subjects, {{total}} students, {{pending}} with mappings pending</p>
+<ul>{% for x in subjects %}<li><a href="{% url 'subject' x.pk %}">{{x.code}} {{x.name}} ({{x.academic_year}})</a></li>{% endfor %}</ul>
+<h2>Create subject</h2><form method="post">{% csrf_token %}{{form.as_p}}<button>Create subject</button></form>{% endblock %}

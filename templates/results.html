@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<p>Download:
+<a href="{% url 'export' s.pk 'xlsx' 'all' %}">Excel</a> | <a href="{% url 'export' s.pk 'pdf' 'all' %}">PDF</a> | <a href="{% url 'export' s.pk 'xlsx' 'students' %}">Student sheet</a> | <a href="{% url 'export' s.pk 'xlsx' 'mapping' %}">Mapping sheet</a></p>
+{% for w in res.warnings %}<p class="msg">{{w}}</p>{% endfor %}
+{% for name,rows in res.sections %}<h2>{{name}}</h2><div class="box"><table>{% for r in rows %}<tr>{% for v in r %}{% if forloop.parentloop.first %}<th>{{v}}{% else %}<td>{{v}}{% endif %}{% endfor %}</tr>{% endfor %}</table></div>{% endfor %}{% endblock %}

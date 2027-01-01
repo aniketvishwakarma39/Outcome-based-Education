@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h2>Question to CO ({{done}} of {{count}} mapped)</h2><form method="post">{% csrf_token %}<div class="box"><table><tr><th>Question<th>Max marks<th>CO</tr>
+{% for q,m,sel in rows %}<tr><td>{{q}}<td>{{m}}<td><select name="{{q}}"><option value="">Select CO</option>{% for c in cos %}<option value="{{c}}" {% if c == sel %}selected{% endif %}>CO{{c}}</option>{% endfor %}</select></tr>{% endfor %}</table></div><button>Save mapping</button></form>{% endblock %}
